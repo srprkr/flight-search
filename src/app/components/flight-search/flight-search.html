@@ -1,1 +1,13 @@
-<p>flight-search works!</p>
+<div class="flight-search">
+  <input [(ngModel)]="origin" placeholder="Origin (e.g. JFK)" />
+  <input [(ngModel)]="destination" placeholder="Destination (e.g. LAX)" />
+  <button (click)="onSearch()">Search</button>
+
+  <p *ngIf="loading">Loading...</p>
+
+  <ul *ngIf="!loading">
+    <li *ngFor="let flight of flights">
+      {{ flight.airline }} — {{ flight.origin }} to {{ flight.destination }} — ${{ flight.price }}
+    </li>
+  </ul>
+</div>
