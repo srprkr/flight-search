@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FlightService, Flight } from '../../services/flight';
@@ -15,17 +15,19 @@ export class FlightSearch {
   @Input() destination = '';
   @Output() flightsFound = new EventEmitter<Flight[]>();
 
-  flights: Flight[] = [];
-  loading = false;
+  flights = signal<Flight[]> ([]);
+  loading = signal(false);
 
   constructor( private flightService: FlightService) {}
 
   onSearch(): void {
-    this.loading = true;
+    this.loading.set(true);
+    console.log('search started', this.origin, this.destination);
     this.flightService.searchFlights(this.origin, this.destination)
       .subscribe(results => {
-        this.flights = results;
-        this.loading = false;
+        console.log('got results', results);
+        this.flights.set(results);
+        this.loading.set(false);
         this.flightsFound.emit(results);
       });
   }
