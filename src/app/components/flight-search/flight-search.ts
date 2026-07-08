@@ -17,17 +17,17 @@ export class FlightSearch {
 
   flights = signal<Flight[]> ([]);
   loading = signal(false);
+  hasSearched = signal(false);
 
   constructor( private flightService: FlightService) {}
 
   onSearch(): void {
     this.loading.set(true);
-    console.log('search started', this.origin, this.destination);
     this.flightService.searchFlights(this.origin, this.destination)
       .subscribe(results => {
-        console.log('got results', results);
         this.flights.set(results);
         this.loading.set(false);
+        this.hasSearched.set(true);
         this.flightsFound.emit(results);
       });
   }

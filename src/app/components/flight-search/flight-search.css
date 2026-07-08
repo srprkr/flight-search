@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+.flight-search input,
+.flight-search button {
+  font-family: 'Inter', sans-serif;
+}

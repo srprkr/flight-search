@@ -1,13 +1,71 @@
-<div class="flight-search">
-  <input [(ngModel)]="origin" placeholder="Origin (e.g. JFK)" />
-  <input [(ngModel)]="destination" placeholder="Destination (e.g. LAX)" />
-  <button (click)="onSearch()">Search</button>
+<div class="relative min-h-screen overflow-hidden bg-[#0B1220] font-[Inter]">
 
-  <p *ngIf="loading()">Loading...</p>
+  <!-- runway background -->
+<div class="absolute inset-0 opacity-60 blur-sm scale-105">
+  <svg viewBox="0 0 800 400" class="w-full h-full" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0B1220" />
+        <stop offset="55%" stop-color="#1E3358" />
+        <stop offset="100%" stop-color="#4A5D78" />
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="800" height="400" fill="url(#sky)" />
+    <polygon points="340,400 460,400 410,180 390,180" fill="#141C2B" />
+    <line x1="400" y1="400" x2="400" y2="180" stroke="#4A5D78" stroke-width="2" stroke-dasharray="8 10" />
+    <g fill="#FFB84D">
+      <circle cx="345" cy="395" r="7" /><circle cx="455" cy="395" r="7" />
+      <circle cx="358" cy="360" r="6" /><circle cx="442" cy="360" r="6" />
+      <circle cx="368" cy="325" r="5" /><circle cx="432" cy="325" r="5" />
+      <circle cx="377" cy="290" r="4.2" /><circle cx="423" cy="290" r="4.2" />
+      <circle cx="384" cy="255" r="3.4" /><circle cx="416" cy="255" r="3.4" />
+      <circle cx="390" cy="220" r="2.6" /><circle cx="410" cy="220" r="2.6" />
+    </g>
+  </svg>
+</div>
+<div class="absolute inset-0 bg-[#0B1220]/15"></div>
 
-  <ul *ngIf="!loading()">
-    <li *ngFor="let flight of flights()">
-      {{ flight.airline }} — {{ flight.origin }} to {{ flight.destination }} — ${{ flight.price }}
-    </li>
-  </ul>
+  <!-- search card -->
+  <div class="relative z-10 flex min-h-screen items-center justify-center px-4">
+    <div class="w-full max-w-md rounded-lg border border-[#3D4A5C]/60 bg-[#0F1826]/90 p-8 backdrop-blur-md shadow-xl">
+
+      <p class="mb-1 text-xs font-medium uppercase tracking-[0.2em] text-[#E8A33D]">Departures</p>
+      <h1 class="mb-6 text-xl font-semibold text-[#E7ECF3]">Find a flight</h1>
+
+      <div class="space-y-3">
+        <input
+          [(ngModel)]="origin"
+          placeholder="Origin (e.g. JFK)"
+          class="w-full rounded-md border border-[#3D4A5C] bg-[#0B1220] px-4 py-2.5 text-sm text-[#E7ECF3] placeholder-[#5A6678] outline-none transition focus:border-[#E8A33D] focus:ring-1 focus:ring-[#E8A33D]"
+        />
+        <input
+          [(ngModel)]="destination"
+          placeholder="Destination (e.g. LAX)"
+          class="w-full rounded-md border border-[#3D4A5C] bg-[#0B1220] px-4 py-2.5 text-sm text-[#E7ECF3] placeholder-[#5A6678] outline-none transition focus:border-[#E8A33D] focus:ring-1 focus:ring-[#E8A33D]"
+        />
+        <button
+          (click)="onSearch()"
+          class="w-full rounded-md bg-[#E8A33D] py-2.5 text-sm font-semibold text-[#0B1220] transition hover:bg-[#F0B25A] active:scale-[0.98]"
+        >
+          Search flights
+        </button>
+      </div>
+
+      <p *ngIf="loading()" class="mt-6 font-mono text-sm text-[#E8A33D]">
+        SEARCHING<span class="animate-pulse">...</span>
+      </p>
+
+      <div *ngIf="!loading() && flights().length" class="mt-6 divide-y divide-[#3D4A5C]/50 border-t border-[#3D4A5C]/50">
+        <div *ngFor="let flight of flights()" class="flex items-center justify-between py-3 font-mono text-sm">
+          <span class="text-[#E8A33D]">{{ flight.airline }}</span>
+          <span class="text-[#B8C2D1]">{{ flight.origin }} → {{ flight.destination }}</span>
+          <span class="text-[#E7ECF3]">${{ flight.price }}</span>
+        </div>
+      </div>
+
+      <p *ngIf="!loading() && !flights().length && hasSearched()" class="mt-6 font-mono text-sm text-[#5A6678]">
+        NO FLIGHTS FOUND
+      </p>
+    </div>
+  </div>
 </div>
