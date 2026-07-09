@@ -34,21 +34,16 @@
 
       <div class="space-y-3">
         <input
-          [(ngModel)]="origin"
+          [formControl]="origin"
           placeholder="Origin (e.g. JFK)"
           class="w-full rounded-md border border-[#3D4A5C] bg-[#0B1220] px-4 py-2.5 text-sm text-[#E7ECF3] placeholder-[#5A6678] outline-none transition focus:border-[#E8A33D] focus:ring-1 focus:ring-[#E8A33D]"
         />
         <input
-          [(ngModel)]="destination"
+          [formControl]="destination"
           placeholder="Destination (e.g. LAX)"
           class="w-full rounded-md border border-[#3D4A5C] bg-[#0B1220] px-4 py-2.5 text-sm text-[#E7ECF3] placeholder-[#5A6678] outline-none transition focus:border-[#E8A33D] focus:ring-1 focus:ring-[#E8A33D]"
         />
-        <button
-          (click)="onSearch()"
-          class="w-full rounded-md bg-[#E8A33D] py-2.5 text-sm font-semibold text-[#0B1220] transition hover:bg-[#F0B25A] active:scale-[0.98]"
-        >
-          Search flights
-        </button>
+
       </div>
 
       <p *ngIf="loading()" class="mt-6 font-mono text-sm text-[#E8A33D]">
